@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cẩm nang PCCC</title>
+<meta name="description" content="Cẩm nang phòng cháy, chữa cháy và cứu nạn, cứu hộ: xử lý khi có cháy, tự kiểm tra, hướng dẫn xây dựng phương án chữa cháy mẫu PC06.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1110);--ink:light-dark(#221412,#f8ece8);--mut:light-dark(#65504c,#c9b1ab);--line:light-dark(#e3d3cf,#46302c);--pan:light-dark(#fdf1e3,#291a17);--red:#bf1620;--rt:light-dark(#b3121c,#ff9a8f);--y:#ffd034;--yi:#221412}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.08;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px;max-width:70ch}a{color:var(--rt)}
+.w{max-width:1240px;margin:0 auto}
+.band{padding:clamp(30px,4.5vw,60px) max(4vw,16px)}.band.p{background:var(--pan)}.band.y{background:var(--y);color:var(--yi)}.band.r{background:var(--red);color:#fff}.band.r a:not(.f),.band.y a{color:inherit}.band a.f{color:var(--yi)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 44px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:10px 14px 10px 0;vertical-align:top}
+.btn{display:inline-flex;align-items:center;font:inherit;font-weight:800;min-height:46px;padding:8px 20px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;border-radius:6px}
+.btn.f{background:var(--y);border-color:var(--y);color:var(--yi)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px;box-shadow:0 0 0 2px #221412}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:5px;padding:8px 10px;min-height:44px;width:100%}
+label{font-weight:600;font-size:14px}.small{font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;font-size:13px;color:var(--mut)}.stack td:first-child{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;border-bottom:4px solid var(--y)}
+.top div{display:flex;gap:4px;align-items:center;max-width:1240px;margin:0 auto;padding:0 12px;scrollbar-width:none}
+.top a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px;min-height:48px}
+.top a[aria-current]{background:var(--y);color:var(--yi)}
+.top b{flex:none;margin-left:auto;padding:0 10px;font-weight:800}
+</style>
+<nav class="top" aria-label="Các phần của cẩm nang"><div class="scroll" id="nav">
+<a href="#tong-quan">Cẩm nang PCCC</a><a href="#phuong-an">Phương án chữa cháy</a><a href="#khi-co-chay">Khi có cháy</a><a href="#phong-ngua">Phòng ngừa</a><a href="#ho-so">Hồ sơ, thời hạn</a><a href="#phap-ly">Pháp lý</a><b>Báo cháy: 114</b>
+</div></nav>
+
+<main>
+<!-- ================= TỔNG QUAN ================= -->
+<div class="view" id="v-tong-quan">
+<style>
+.hero{padding-block:clamp(24px,3.5vw,48px) 0}.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.hero svg{display:block;width:100%;max-width:560px;margin:0 auto}.hero p{font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.find{position:relative;margin:20px 0 28px;max-width:520px;color:var(--ink)}.find label{color:#fff;display:block;margin-bottom:4px}
+#kq{background:var(--bg);border-radius:0 0 6px 6px}#kq a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}#kq small{display:block;color:var(--mut);font-size:13px}#kq p{padding:10px 12px;margin:0;font-size:15px}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 28px}.nums b{display:block;font-size:46px;line-height:1;font-weight:800}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 40px}.go a{display:block;text-decoration:none;color:var(--ink);padding:18px 0;border-top:3px solid var(--rt)}.go p{color:var(--mut);font-size:15px;margin:0}.go h3{text-decoration:underline;text-underline-offset:4px}
+</style>
+<section class="band r hero"><div class="w">
+<div>
+<h1>Cẩm nang phòng cháy, chữa cháy và cứu nạn, cứu hộ</h1>
+<p>Dùng cho chủ cơ sở, hộ gia đình và cán bộ hướng dẫn: biết xử lý khi có cháy, tự kiểm tra hằng ngày và xây dựng phương án chữa cháy đúng thực tế cơ sở.</p>
+<div class="acts"><a class="btn f" href="#phuong-an">Xây dựng phương án</a><a class="btn" href="#khi-co-chay">Xử lý khi có cháy</a></div>
+<div class="find"><label for="tim">Tìm trong cẩm nang</label><input id="tim" type="search" placeholder="Ví dụ: bình gas, thoát nạn, PC06" autocomplete="off"><div id="kq" role="status"></div></div>
+</div>
+<svg viewBox="0 0 480 500" role="img" aria-label="Mặt cắt nhà ở kết hợp kinh doanh: cháy ở gian hàng tầng 1, khói theo cầu thang lên trên, người ở tầng 2 đóng cửa phòng và gọi 114, lối thoát thứ hai qua ban công tầng 3 sang mái nhà bên.">
+<defs><linearGradient id="sm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a2b2a"/><stop offset="1" stop-color="#8d7f7c"/></linearGradient><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd034"/><stop offset="1" stop-color="#f4511e"/></linearGradient></defs>
+<path d="M0 470H480V500H0Z" fill="#7d0b13"/>
+<path d="M0 232H112V470H0Z" fill="#94101a"/><path d="M0 220H120V236H0Z" fill="#7d0b13"/><path d="M18 270h30v44H18zM64 270h30v44H64zM18 350h30v44H18zM64 350h30v44H64z" fill="#7d0b13"/>
+<path d="M132 58H436V470H132Z" fill="#fff3df"/><path d="M120 44H448V62H120Z" fill="#221412"/>
+<path d="M132 190H436V200H132ZM132 326H436V336H132Z" fill="#221412"/><path d="M426 58H436V470H426Z" fill="#221412"/>
+<!-- cầu thang và khói -->
+<path d="M346 62H426V326H346Z" fill="#ead9c0"/><path d="M346 336H426V470H346Z" fill="#ead9c0"/>
+<path d="M348 470h14v-16h14v-16h14v-16h14v-16h14v-16h8v80zM426 326h-14v-16h-14v-16h-14v-16h-14v-16h-14v-16h-8v80z" fill="#b89f80"/>
+<path d="M352 440c-20-40 14-60 4-96 -8-30 20-46 12-84 -8-36 20-50 14-92 -4-34 12-60 4-104h34c8 40-6 70 2 104 8 40-10 60-2 96 6 36-14 52-6 84 6 34-12 56-4 92z" fill="url(#sm)" opacity=".82"/>
+<!-- tầng 1 -->
+<path d="M132 336h12v134h-12z" fill="#8a7a74"/><path d="M132 344h12M132 356h12M132 368h12M132 380h12M132 392h12M132 404h12M132 416h12M132 428h12M132 440h12M132 452h12" stroke="#5b4c48" stroke-width="2"/>
+<path d="M236 372h104v98H236z" fill="#c08a52"/><path d="M242 380h92v22h-92zM242 410h92v22h-92zM242 440h92v26h-92z" fill="#6e4420"/>
+<path d="M250 386h16v16h-16zM272 382h12v20h-12zM250 416h22v16h-22z" fill="#2d7f8a"/>
+<path d="M240 470c-16-34 10-44 6-76 22 12 22 28 24 38 10-24 2-46 18-70 6 28 28 34 26 62 8-8 10-18 8-30 20 26 24 50 12 76z" fill="url(#fl)"/><path d="M264 470c-8-20 8-26 8-44 14 12 14 20 18 26 6-6 6-12 6-18 12 14 12 26 4 36z" fill="#fff3b0"/>
+<g><path d="M166 424c0-8 22-8 22 0v46h-22z" fill="#d01722"/><path d="M182 420c4 0 6 3 6 6v44h-6z" fill="#8f0c15"/><path d="M172 408h10v10h-10zM166 402h22v6h-22z" fill="#221412"/><path d="M168 406c-14 4-12 26-8 38" fill="none" stroke="#221412" stroke-width="4"/><path d="M168 436h18v12h-18z" fill="#fff"/></g>
+<!-- tầng 2 -->
+<path d="M334 200h12v126h-12z" fill="#221412"/><path d="M334 240h12v86h-12z" fill="#c08a52"/>
+<path d="M148 296h86v16h-86zM148 280h10v46h-10zM226 306h8v20h-8z" fill="#7a4d28"/><path d="M158 284h72v14h-72z" fill="#2d7f8a"/>
+<circle cx="276" cy="250" r="12" fill="#e2a97b"/><path d="M264 248c0-18 26-18 24 0-6-6-16-6-24 0z" fill="#221412"/><path d="M262 264h28l4 34h-36z" fill="#ffd034"/><path d="M264 298h10v28h-10zM280 298h10v28h-10z" fill="#33486a"/><path d="M288 268l12-8-6-12" fill="none" stroke="#e2a97b" stroke-width="7" stroke-linecap="round"/><path d="M290 240h7v14h-7z" fill="#221412"/>
+<!-- tầng 3, ban công -->
+<path d="M132 96h14v94h-14z" fill="#8fc7cf"/><path d="M92 184h40v8H92zM92 156h40M96 156v30M108 156v30M120 156v30" fill="#221412" stroke="#221412" stroke-width="4"/>
+<circle cx="190" cy="118" r="11" fill="#e2a97b"/><path d="M179 116c0-16 24-16 22 0-6-5-15-5-22 0z" fill="#5a3a24"/><path d="M178 131h24l4 30h-32z" fill="#2d7f8a"/><path d="M180 160l-12 28M198 160l6 28" stroke="#33486a" stroke-width="9" stroke-linecap="round"/>
+<path d="M164 146H76v58" fill="none" stroke="#12813f" stroke-width="7"/><path d="M62 198h28l-14 18z" fill="#12813f"/>
+<!-- nhãn -->
+<g font-family="Be Vietnam Pro,Segoe UI,Arial" font-weight="600" font-size="18"><path d="M214 72h128v52H214z" fill="#12813f"/><text x="222" y="93" fill="#fff">Lối thứ hai</text><text x="222" y="115" fill="#fff">qua ban công</text>
+<path d="M150 206h178v28H150z" fill="#ffd034"/><text x="158" y="226" fill="#221412">Đóng cửa, gọi 114</text>
+<path d="M150 342h178v28H150z" fill="#221412"/><text x="158" y="362" fill="#fff">Khói bịt cầu thang</text></g>
+</svg>
+</div></section>
+<section class="band y"><div class="w nums">
+<div><b>114</b>Cháy, nổ, tai nạn, sự cố cần cứu nạn</div><div><b>115</b>Cấp cứu y tế</div><div><b>113</b>An ninh, trật tự</div><div><b>2 + 1</b>Phương án dựng 02 tình huống cháy và 01 tình huống tai nạn, sự cố</div>
+</div></section>
+<section class="band"><div class="w">
+<h2>Tìm đúng phần cần dùng</h2>
+<div class="go">
+<a href="#phuong-an"><h3>Xây dựng phương án chữa cháy</h3><p>Chọn loại hình, hệ thống soạn từng mục của mẫu PC06 kèm lời hướng dẫn cách viết, tải về Word để sửa.</p></a>
+<a href="#khi-co-chay"><h3>Xử lý khi có cháy</h3><p>Sáu việc theo thứ tự, việc nên làm và tuyệt đối không làm trong từng tình huống, cách chọn bình.</p></a>
+<a href="#phong-ngua"><h3>Tự kiểm tra phòng ngừa</h3><p>Bảng đánh dấu cho nhà ở và cơ sở nhỏ, tự đếm số việc còn phải khắc phục.</p></a>
+<a href="#ho-so"><h3>Hồ sơ và thời hạn</h3><p>Các giấy tờ cần có, ai ký, mốc tự kiểm tra, báo cáo, thực tập.</p></a>
+<a href="#phap-ly"><h3>Căn cứ pháp lý</h3><p>Văn bản đang áp dụng và thay đổi sắp có hiệu lực, có đường dẫn để đối chiếu.</p></a>
+</div></div></section>
+</div>
+
+<!-- ================= PHƯƠNG ÁN ================= -->
+<div class="view" id="v-phuong-an" hidden>
+<style>
+.chain{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px}.chain li{background:#96101a;padding:14px 16px;font-size:15px}.chain b{display:block;font-size:17px;color:var(--y)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px 14px;align-items:end}.form .w2{grid-column:span 2}.form .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--red)}
+@media(max-width:340px){.form .w2{grid-column:auto}}
+.kv{display:grid;grid-template-columns:minmax(0,3fr) 70px 90px minmax(0,6fr);gap:8px;margin:8px 0}@media(max-width:640px){.kv{grid-template-columns:minmax(0,1fr) 64px 80px;border-top:1px solid var(--line);padding-top:8px}.kv>:last-child{grid-column:1/-1}}
+summary{cursor:pointer;font-weight:800;min-height:44px;padding:10px 0}
+.sec{display:flex;gap:6px;padding:4px 4px 10px;margin:8px -4px 0}.sec button{flex:none;font:inherit;font-weight:600;min-height:44px;padding:6px 16px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);border-radius:5px;cursor:pointer}.sec button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.duo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 36px;align-items:start}@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.guide ul{margin:0 0 16px;padding-left:20px}.guide li{margin:6px 0}
+.paper{background:#fff;color:#1a1a1a;padding:clamp(18px,3vw,40px);box-shadow:0 2px 14px #0003;font:16px/1.6 "Times New Roman",Tinos,serif;max-height:860px;overflow:auto;color-scheme:light}.paper p{max-width:none;margin:0 0 7px;text-indent:1.6em;overflow-wrap:break-word}.paper h4{margin:12px 0 6px;font-size:16px}.paper mark{background:#ffe27a;color:#1a1a1a}
+.wr td:nth-child(2){color:var(--mut)}.wr td:nth-child(3){font-weight:600}
+.cl{list-style:none;margin:0;padding:0}.cl label{display:flex;gap:12px;font-weight:400;font-size:16px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.cl input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--red)}
+.cnt{font-weight:800;font-size:20px;margin:0 0 10px}
+</style>
+<section class="band r"><div class="w">
+<h1>Xây dựng phương án chữa cháy, cứu nạn, cứu hộ</h1>
+<p>Người đứng đầu cơ sở tổ chức xây dựng và phê duyệt phương án theo Mẫu PC06, không phải cơ quan Công an phê duyệt. Mỗi năm thực tập ít nhất một lần và phải lần lượt thực tập đủ các tình huống trong phương án.</p>
+<p>Một phương án tốt đi theo một mạch: phần trước là căn cứ để viết phần sau.</p>
+<ol class="chain"><li><b>Đặc điểm cơ sở</b>Khu vực, diện tích, người, lối thoát, phương tiện thực có</li><li><b>Tính chất nguy hiểm</b>Chất cháy, nguồn nhiệt, khói, hướng cháy lan ở từng khu vực</li><li><b>Tình huống giả định</b>02 tình huống cháy, 01 tai nạn, sự cố phù hợp hoạt động</li><li><b>Tổ chức xử lý</b>Ai làm gì, theo thứ tự nào, bằng phương tiện nào</li><li><b>Điều kiện an toàn</b>Khi nào dừng chữa cháy, rút ra và chờ lực lượng chuyên nghiệp</li></ol>
+</div></section>
+<section class="band p" id="soan"><div class="w">
+<h2>Chọn cơ sở, hệ thống soạn sẵn nội dung</h2>
+<p class="small">Số liệu điền sẵn là giả định để minh họa. Hãy sửa theo khảo sát thực tế; nội dung bên dưới đổi theo ngay. Trang không yêu cầu họ tên, căn cước, số điện thoại và không gửi dữ liệu đi đâu.</p>
+<div class="form" id="form">
+<div class="w2"><label for="c-loai">Loại hình cơ sở</label><select id="c-loai"></select></div>
+<div class="w2"><label for="c-ten">Tên cơ sở</label><input id="c-ten" placeholder="Để trống nếu chưa có"></div>
+<div class="w2"><label for="c-dc">Địa chỉ</label><input id="c-dc" placeholder="Thôn, xã, tỉnh"></div>
+<div><label for="c-tang">Số tầng</label><input id="c-tang" type="number" min="1" max="20"></div>
+<div><label for="c-lam">Người làm việc</label><input id="c-lam" type="number" min="0"></div>
+<div><label for="c-khach">Khách lúc đông</label><input id="c-khach" type="number" min="0"></div>
+<div><label for="c-ngu">Người ngủ lại</label><input id="c-ngu" type="number" min="0"></div>
+<div><label for="c-loi">Số lối thoát nạn</label><input id="c-loi" type="number" min="1"></div>
+<div><label for="c-pc">Người được phân công</label><input id="c-pc" type="number" min="1" max="10"></div>
+<div><label for="c-bot">Bình bột</label><input id="c-bot" type="number" min="0"></div>
+<div><label for="c-co2">Bình CO2</label><input id="c-co2" type="number" min="0"></div>
+<div><label for="c-xd">Xe điện sạc tại chỗ</label><input id="c-xd" type="number" min="0"></div>
+<div class="w2"><label for="c-lc">Lối thoát nạn chính</label><input id="c-lc"></div>
+<div class="w2"><label for="c-lp">Lối thoát khẩn cấp thứ hai</label><input id="c-lp" placeholder="Không có thì để trống"></div>
+<div class="w2"><label for="c-cd">Vị trí cầu dao tổng</label><input id="c-cd"></div>
+<div class="w2"><label for="c-nuoc">Nguồn nước</label><input id="c-nuoc" placeholder="Bể, ao, trụ nước gần nhất"></div>
+<div class="w2"><label for="c-gt">Đường cho xe chữa cháy</label><input id="c-gt" placeholder="Bề rộng đường, chỗ đỗ xe"></div>
+<div class="w2"><label for="c-tn">Tình huống tai nạn, sự cố</label><select id="c-tn"></select></div>
+<div class="ck"><input id="c-gia" type="checkbox"><label for="c-gia">Có trẻ em, người cao tuổi</label></div>
+</div>
+<details open><summary>Các khu vực trong cơ sở: sửa diện tích và hàng hóa, vật dụng</summary><div id="kvs"></div></details>
+</div></section>
+<section class="band"><div class="w">
+<h2>Nội dung từng mục và cách viết</h2>
+<div class="sec scroll" id="sec" role="tablist" aria-label="Các mục của phương án"></div>
+<div class="duo"><div class="guide" id="guide"></div>
+<div><div class="paper" id="paper" tabindex="0" aria-label="Nội dung soạn sẵn"></div>
+<div class="acts"><button class="btn" id="chep">Chép mục này</button><button class="btn f" id="tai">Tải cả phương án (Word)</button></div><p id="msg" role="status" class="small"></p></div></div>
+</div></section>
+<section class="band p"><div class="w it" id="chon-tinh-huong">
+<h2>Mỗi loại hình có tình huống đặc trưng riêng</h2>
+<p>Tình huống 1 lấy từ nguy cơ thường xuyên trong giờ hoạt động. Tình huống 2 lấy từ nơi nhiều chất cháy hoặc lúc bất lợi hơn; có người ngủ lại thì bắt buộc có tình huống ban đêm. Bảng dưới là gợi ý mặc định của hệ thống.</p>
+<div class="scroll"><table class="stack" id="matran"><thead><tr><th>Loại hình</th><th>Tình huống cháy 1</th><th>Tình huống cháy 2</th><th>Tai nạn, sự cố (ưu tiên đầu)</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+<section class="band"><div class="w it" id="loi-thuong-gap">
+<h2>Lỗi hay gặp khi viết phương án</h2>
+<table class="stack wr" id="loi"><thead><tr><th>Lỗi</th><th>Viết như vậy là chưa đạt</th><th>Sửa lại</th></tr></thead><tbody></tbody></table>
+</div></section>
+<section class="band p"><div class="w g2">
+<div class="it" id="truoc-khi-ky"><h2>Rà soát trước khi phê duyệt</h2><p class="cnt" id="cnt-pa"></p><ul class="cl" id="cl-pa"></ul></div>
+<div class="it" id="sau-khi-ky"><h2>Sau khi phê duyệt</h2>
+<p><b>Phổ biến.</b> Cho người làm việc, thành viên gia đình đọc và nhận đúng nhiệm vụ của mình.</p>
+<p><b>Thực tập.</b> Ít nhất một lần mỗi năm, ghi vào bảng theo dõi ở mục VII và báo cáo kết quả trong Mẫu PC04.</p>
+<p><b>Bổ sung, chỉnh lý.</b> Khi thay đổi hàng hóa, mặt bằng, số người, lối thoát hoặc phương tiện thì ghi vào mục VI và sửa tình huống tương ứng.</p>
+<p><b>Lưu hồ sơ.</b> Phương án nằm trong hồ sơ PCCC của cơ sở, xuất trình khi kiểm tra.</p>
+<h3>Cần làm trọn bộ hồ sơ hoặc vẽ sơ đồ</h3>
+<p><a href="lap-ho-so.html">Lập hồ sơ PCCC cơ sở</a>: nhập phiếu khảo sát đầy đủ, xuất 12 văn bản Word.</p>
+<p><a href="ve-mat-bang.html">Vẽ mặt bằng PCCC</a>: vẽ sơ đồ mặt bằng, sơ đồ tình huống, xuất AutoCAD.</p>
+</div></div></section>
+</div>
+
+<!-- ================= KHI CÓ CHÁY ================= -->
+<div class="view" id="v-khi-co-chay" hidden>
+<style>
+.six{list-style:none;counter-reset:s;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px}.six li{counter-increment:s;background:#96101a;padding:16px 18px 18px 74px;position:relative}.six li::before{content:counter(s);position:absolute;left:18px;top:10px;font-size:46px;line-height:1.1;font-weight:800;color:var(--y)}.six b{display:block;font-size:19px}
+.no{color:var(--rt);font-weight:600}.yes{font-weight:600}
+</style>
+<section class="band r"><div class="w it" id="sau-viec"><h1>Khi có cháy: cứu người trước, tài sản sau</h1>
+<ol class="six"><li><b>Hô hoán, báo động</b>Cho mọi người trong nhà và hàng xóm biết; ban đêm phải đánh thức người đang ngủ.</li><li><b>Gọi 114</b>Nói rõ địa chỉ, cháy ở đâu, cháy chất gì, còn ai bên trong. Có người bị thương thì gọi thêm 115.</li><li><b>Đưa mọi người ra ngoài</b>Trẻ em, người cao tuổi, người bệnh đi trước. Đã ra thì không quay lại.</li><li><b>Cắt điện</b>Chỉ khi đến được cầu dao an toàn. Có mùi gas thì không bật, tắt bất kỳ thiết bị điện nào.</li><li><b>Dập cháy khi còn nhỏ</b>Đứng phía có lối ra sau lưng, dùng đúng loại bình với chất đang cháy.</li><li><b>Dừng và rút ra</b>Khi khói dày, nóng nhiều, cháy lan hoặc hết bình. Đóng cửa khu cháy nếu an toàn, chờ lực lượng chữa cháy.</li></ol>
+</div></section>
+<section class="band"><div class="w it" id="tinh-huong"><h2>Làm gì, không làm gì trong từng tình huống</h2>
+<table class="stack" id="tinhhuong"><thead><tr><th>Tình huống</th><th>Làm ngay</th><th>Tuyệt đối không</th></tr></thead><tbody></tbody></table></div></section>
+<section class="band p"><div class="w it" id="chon-binh"><h2>Chọn chất chữa cháy theo thứ đang cháy</h2>
+<table class="stack" id="chonbinh"><thead><tr><th>Đang cháy</th><th>Bình bột ABC</th><th>Bình khí CO2</th><th>Nước</th><th>Chăn chiên, nắp vung</th></tr></thead><tbody></tbody></table></div></section>
+<section class="band y"><div class="w g2">
+<div class="it" id="dung-binh"><h2>Dùng bình chữa cháy xách tay</h2><ol style="padding-left:22px;margin:0"><li>Nhấc bình đến gần đám cháy, đứng đầu hướng gió, quay lưng về lối ra. Bình bột: lắc vài lần.</li><li>Giật chốt an toàn.</li><li>Hướng vòi vào gốc lửa, không phun lên ngọn lửa.</li><li>Bóp cò, quét ngang và tiến dần khi lửa giảm.</li><li>Lửa tắt vẫn quan sát, đề phòng cháy trở lại.</li></ol></div>
+<div class="it" id="luu-y-binh"><h2>Lưu ý khi dùng bình</h2><p><b>CO2:</b> không cầm vào loa phun vì rất lạnh; phun trong phòng kín xong phải ra ngay vì dễ ngạt.</p><p><b>Bột:</b> che khuất tầm nhìn, cần xác định lối ra trước khi phun.</p><p><b>Bảo quản:</b> kim đồng hồ bình bột ở vạch xanh, chốt và niêm chì còn nguyên, vòi không nứt, đặt nơi dễ thấy, dễ lấy, tránh nắng nóng.</p></div>
+</div></section>
+</div>
+
+<!-- ================= PHÒNG NGỪA ================= -->
+<div class="view" id="v-phong-ngua" hidden>
+<section class="band r"><div class="w"><h1>Tự kiểm tra: đánh dấu việc đã làm được</h1><p>Áp dụng cho nhà ở, nhà ở kết hợp kinh doanh và cơ sở nhỏ. Dấu đánh được nhớ trên máy của bạn.</p><p class="cnt" id="cnt-pn"></p><button class="btn" id="xoa-pn">Kiểm tra lại từ đầu</button></div></section>
+<section class="band"><div class="w g2" id="pn"></div></section>
+</div>
+
+<!-- ================= HỒ SƠ ================= -->
+<div class="view" id="v-ho-so" hidden>
+<style>.moc{display:grid;gap:4px;margin:22px 0 0}.moc div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 24px;background:#96101a;padding:14px 18px;align-items:baseline}.moc b{font-size:24px;color:var(--y);line-height:1.2}@media(max-width:600px){.moc div{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band r"><div class="w it" id="thoi-han"><h1>Hồ sơ PCCC và các mốc phải nhớ</h1>
+<div class="moc"><div><b>Trước 15/6 và 15/12</b><span>Gửi báo cáo Mẫu PC04 cho cơ quan quản lý trực tiếp, hoặc cập nhật trên Cơ sở dữ liệu về PCCC.</span></div><div><b>6 tháng một lần</b><span>Tự kiểm tra, lập biên bản Mẫu PC02 đối với cơ sở thuộc Phụ lục II Nghị định 105/2025/NĐ-CP.</span></div><div><b>1 năm một lần</b><span>Tự kiểm tra đối với cơ sở còn lại thuộc Phụ lục I. Mọi cơ sở có phương án thực tập ít nhất một lần mỗi năm.</span></div><div><b>Chậm nhất 01/7/2027</b><span>Cơ sở thuộc diện quản lý hoàn thành trang bị, kết nối thiết bị truyền tin báo cháy.</span></div></div></div></section>
+<section class="band"><div class="w it" id="giay-to"><h2>Giấy tờ trong bộ hồ sơ cơ sở nhỏ</h2><table class="stack" id="giayto"><thead><tr><th>Tài liệu</th><th>Ai lập, ký</th><th>Điểm cần đúng</th></tr></thead><tbody></tbody></table></div></section>
+<section class="band p"><div class="w it" id="phieu-khao-sat"><h2>Đi khảo sát phải ghi đủ những gì</h2><p>Thiếu các thông tin này thì phương án sẽ chung chung hoặc sai lối thoát nạn.</p><div class="g2" id="ks"></div></div></section>
+</div>
+
+<!-- ================= PHÁP LÝ ================= -->
+<div class="view" id="v-phap-ly" hidden>
+<section class="band r"><div class="w"><h1>Căn cứ pháp lý đang áp dụng</h1><p>Rà soát ngày 28/12/2026. Trước khi ghi vào văn bản, mở lại bản gốc để kiểm tra hiệu lực; ngày ban hành văn bản của cơ sở không được sớm hơn ngày hiệu lực của căn cứ.</p></div></section>
+<section class="band"><div class="w it" id="van-ban"><table class="stack" id="luat"><thead><tr><th>Văn bản</th><th>Hiệu lực</th><th>Dùng khi nào</th></tr></thead><tbody></tbody></table></div></section>
+<section class="band y"><div class="w it" id="sap-hieu-luc"><h2>Sắp thay đổi: Luật số 42/2026/QH16 từ 01/3/2027</h2><p>Luật sửa đổi bỏ thủ tục kiểm tra nghiệm thu và cấp phép lưu thông phương tiện PCCC. Rà lại căn cứ, biểu mẫu trước ngày này. <a href="https://luatvietnam.vn/linh-vuc-khac/diem-moi-luat-phong-chay-chua-chay-va-cuu-nan-cuu-ho-sua-doi-2026-883-117130-article.html">Xem điểm mới</a></p></div></section>
+</div>
+</main>
+<footer class="band" style="border-top:1px solid var(--line);padding-block:24px"><div class="w small">Tài liệu hướng dẫn, tham khảo; không thay thế văn bản pháp luật và hướng dẫn của cơ quan Cảnh sát PCCC và CNCH. Nội dung do hệ thống soạn là dự thảo, phải đối chiếu thực tế và được người đứng đầu cơ sở duyệt.</div></footer>
+<script src="soan-phuong-an.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rows=(id,a)=>{const t=$(id),h=[...t.tHead.rows[0].cells].map(c=>c.textContent);t.tBodies[0].innerHTML=a.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${i?h[i]:''}">${i?c:'<b>'+c+'</b>'}</td>`).join('')+'</tr>').join('')};
+
+/* ---- Bảng nội dung tĩnh ---- */
+rows('tinhhuong',[
+['Cháy thiết bị điện, chập điện','Cắt điện, dùng bình CO2 hoặc bình bột phun vào gốc lửa.','Dội nước hoặc chạm vào thiết bị khi chưa cắt điện.'],
+['Chảo dầu bốc cháy','Tắt bếp, đậy kín bằng nắp vung hoặc chăn chiên, để nguội hẳn.','Đổ nước vào chảo, bê chảo đang cháy chạy ra ngoài.'],
+['Ngửi thấy mùi gas','Khóa van nếu an toàn, mở cửa cho thoáng, đưa mọi người ra ngoài rồi mới gọi điện.','Bật, tắt công tắc, quạt, bếp; dùng lửa để tìm chỗ rò.'],
+['Gas đang cháy tại van','Khóa van để lửa tự tắt; làm mát các bình xung quanh từ xa.','Dập tắt ngọn lửa khi chưa khóa được van.'],
+['Xe điện cháy khi đang sạc','Ngắt nguồn sạc nếu an toàn, đưa người ra xa, gọi 114 ngay.','Đứng sát xe để dập; cho rằng hết lửa là hết nguy hiểm.'],
+['Lối ra đầy khói','Quay lại phòng xa đám cháy, đóng cửa, chèn khe bằng khăn ướt, ra cửa sổ hoặc ban công báo hiệu, gọi 114 báo vị trí.','Lao qua khói dày, trốn trong nhà vệ sinh kín hoặc gầm giường, đi thang máy.'],
+['Khói còn mỏng, thấy lối ra','Cúi thấp, che mũi miệng bằng khăn ướt, men theo tường ra ngoài.','Đi thẳng người trong lớp khói, dừng lại lấy đồ.'],
+['Quần áo bắt lửa','Dừng lại, nằm xuống, che mặt và lăn qua lại đến khi tắt.','Chạy, vì gió làm lửa cháy mạnh hơn.'],
+['Có người bị điện giật','Ngắt điện trước; chưa ngắt được thì đứng trên vật khô cách điện, dùng gậy khô gạt dây. Ngừng thở thì gọi 115 và ép tim, thổi ngạt.','Chạm tay vào người bị nạn khi còn điện.'],
+['Có người bị bỏng','Xả vùng bỏng dưới vòi nước mát sạch 15 đến 20 phút, che bằng gạc sạch, đưa đến cơ sở y tế.','Bôi kem đánh răng, mỡ, nước mắm; bóc vải dính vào vết bỏng.'],
+['Có người bị ngã, bị đè','Gọi 115, ngăn vật khác rơi tiếp, giữ yên đầu và cổ người bị nạn.','Xốc, bế khi nghi tổn thương cột sống, trừ khi có nguy hiểm ngay đến tính mạng.']]);
+const Y='<span class="yes">',N='<span class="no">',E='</span>';
+rows('chonbinh',[
+['Giấy, gỗ, vải, nhựa',Y+'Dùng tốt'+E,'Chỉ đám nhỏ, trong nhà',Y+'Dùng tốt'+E+' sau khi cắt điện','Đám rất nhỏ'],
+['Thiết bị điện',Y+'Dùng được'+E,Y+'Ưu tiên'+E,N+'Không'+E+' khi còn điện','Sau khi cắt điện'],
+['Xăng, dầu, sơn, dung môi',Y+'Dùng tốt'+E,'Đám nhỏ, nơi kín gió',N+'Không'+E,'Đám nhỏ'],
+['Chảo dầu, mỡ',Y+'Dùng được'+E+', đứng xa, tránh làm bắn dầu','Hạn chế, luồng khí mạnh dễ bắn dầu',N+'Không'+E,Y+'Ưu tiên'+E],
+['Gas',Y+'Dập cháy lan'+E+'; khóa van trước','Khóa van trước','Chỉ làm mát bình','Chăn ướt che tay khi khóa van'],
+['Pin xe điện','Chỉ hạn chế ngọn lửa, dễ cháy lại','Ít tác dụng','Lượng lớn, do lực lượng chuyên nghiệp',N+'Không lại gần'+E]]);
+rows('loi',[
+['Chung chung','“Cơ sở có nhiều chất cháy, nguy cơ cháy cao.”','Nêu chất gì, ở khu vực nào, để làm gì, cháy ra sao: “Kho phía sau 15 m² chứa thùng carton, bao bì nilon, cháy tỏa nhiều khói đen”.'],
+['Hai tình huống giống nhau','Tình huống 2 chỉ đổi giờ hoặc đổi phòng so với tình huống 1.','Khác bản chất: một chập điện giờ bán hàng, một cháy kho ban đêm khi có người ngủ.'],
+['Kê thứ không có','Ghi đội PCCC, báo cháy tự động, đèn sự cố trong khi cơ sở chưa có.','Chỉ ghi đúng hiện trạng. Phần thiếu đưa vào văn bản kiến nghị.'],
+['Thoát nạn qua chỗ cháy','“Mọi người chạy xuống cầu thang ra cửa chính” khi tầng 1 đang cháy.','Người tầng 1 ra ngay; người tầng trên dùng lối khẩn cấp hoặc vào phòng, đóng cửa, gọi 114.'],
+['Nhầm diện tích','Ghi diện tích cháy ban đầu bằng cả gian hàng 60 m².','Diện tích cháy ban đầu chỉ vài m²; ghi riêng với diện tích khu vực.'],
+['Phân công quá số người','Cơ sở có 02 người nhưng chia 05 tổ, mỗi tổ 03 người.','Người được phân công chỉ huy, người có mặt kiêm nhiệm từng việc.'],
+['Không có điểm dừng','“Dùng bình dập tắt hoàn toàn đám cháy.”','Nêu rõ khi nào bỏ chữa cháy: khói dày, nóng, lan rộng, hết bình, mất lối rút.']]);
+rows('giayto',[
+['Phiếu thông tin của cơ sở, Mẫu PC01','Người đứng đầu cơ sở','Dùng mẫu mới theo Nghị định 347/2026/NĐ-CP; thay đổi thì cập nhật.'],
+['Quyết định phân công người làm nhiệm vụ PCCC và CNCH','Người đứng đầu cơ sở','Ghi đúng người, đúng nhiệm vụ; khớp mục II phương án.'],
+['Quyết định ban hành, Nội quy PCCC và CNCH, Nội quy sử dụng điện','Người đứng đầu cơ sở','Viết theo đặc điểm cơ sở, niêm yết nơi dễ thấy.'],
+['Phương án chữa cháy, cứu nạn, cứu hộ, Mẫu PC06','Người đứng đầu cơ sở phê duyệt','Có 02 tình huống cháy, 01 tai nạn, sự cố; kèm sơ đồ.'],
+['Sổ theo dõi phương tiện','Người được phân công ghi','Theo Mẫu số 01 Thông tư 36/2025/TT-BCA; số lượng khớp PC01 và PC06.'],
+['Phiếu thống kê phương tiện','Người đứng đầu cơ sở','Ghi đủ loại, số lượng, vị trí, tình trạng.'],
+['Biên bản tự kiểm tra, Mẫu PC02','Người đứng đầu hoặc người được phân công','Chỉ ghi kết quả sau khi đã kiểm tra thật; nêu thời hạn khắc phục.'],
+['Báo cáo kết quả, Mẫu PC04','Người đứng đầu cơ sở','Nộp đúng hạn; có kết quả thực tập phương án.'],
+['Biên bản kiểm tra, văn bản kiến nghị','Cơ quan kiểm tra','Lưu cùng hồ sơ, theo dõi việc khắc phục.']]);
+rows('luat',[
+['Luật PCCC và CNCH số 55/2024/QH15','https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-phong-chay-chua-chay-va-cuu-nan-cuu-ho-cua-quoc-hoi-so-55-2024-qh15-186-100286-article.html','01/7/2025','Căn cứ gốc của mọi văn bản; đã được sửa bởi Luật 118/2025/QH15 và Luật 135/2025/QH15.'],
+['Nghị định 105/2025/NĐ-CP','https://luatvietnam.vn/an-ninh-trat-tu/nghi-dinh-105-2025-nd-cp-cua-chinh-phu-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-phong-chay-chua-chay-va-cuu-nan-cuu-ho-400511-d1.html','01/7/2025','Nội quy (Điều 3), hồ sơ (Điều 4), kiểm tra (Điều 13, 14), phương án và thực tập (Điều 15, 16), biểu mẫu (Phụ lục VIII).'],
+['Nghị định 347/2026/NĐ-CP','https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/347_2026_nd-cp_08092026_7-signed.signed.pdf','15/9/2026, một số nội dung từ 01/3/2027','Sửa Nghị định 105: Mẫu PC01 mới, thẩm quyền và trình tự kiểm tra.'],
+['Thông tư 36/2025/TT-BCA','https://luatvietnam.vn/an-ninh-trat-tu/thong-tu-36-2025-tt-bca-quy-dinh-chi-tiet-luat-phong-chay-chua-chay-va-cuu-nan-cuu-ho-401353-d1.html','01/7/2025','Sổ theo dõi phương tiện, Mẫu số 01.'],
+['Thông tư 103/2025/TT-BCA, QCVN 10:2025/BCA','https://thuvienphapluat.vn/phap-luat-nha-dat/thong-tu-103-2025-tt-bca-quy-chuan-ky-thuat-quoc-gia-ve-pccc-cho-nha-va-cong-trinh-co-hieu-luc-ngay-13285.html','30/12/2025','Xác định loại, số lượng phương tiện phải trang bị.'],
+['Nghị định 106/2025/NĐ-CP','https://luatvietnam.vn/linh-vuc-khac/ban-so-sanh-nghi-dinh-106-2025-nd-cp-ve-xu-phat-hanh-chinh-trong-phong-chay-chua-chay-883-102549-article.html','01/7/2025','Xử phạt vi phạm hành chính về PCCC và CNCH.'],
+['Nghị định 69/2026/NĐ-CP','https://moj.gov.vn/portal/tin-tuc/chi-tiet/sua-oi-bo-sung-mot-so-quy-inh-xu-phat-vphc-trong-phong-chay-chua-chay-va-cuu-nan-cuu-ho-tctihwb1d4.html','20/4/2026','Sửa mức phạt, thẩm quyền xử phạt của Nghị định 106.']
+].map(r=>[`<a href="${r[1]}">${r[0]}</a>`,r[2],r[3]]));
+$('ks').innerHTML=[['Công trình',['Số tầng, kết cấu, loại mái, trần giả','Từng khu vực: tầng, diện tích, dùng để làm gì','Công trình liền kề, đường cho xe chữa cháy, nguồn nước']],['Chất cháy và nguồn nhiệt',['Hàng hóa, vật tư và cách sắp xếp','Gas, xăng dầu, sơn, hóa chất: lượng và chỗ để','Bếp, nơi thờ cúng, máy móc, nơi sạc xe điện','Vị trí cầu dao tổng']],['Con người',['Người làm việc, khách lúc đông nhất','Người ngủ lại, trẻ em, người cao tuổi','Ai có mặt ban ngày, ban đêm; ai được phân công']],['Thoát nạn và phương tiện',['Số lối thoát, đi qua khu vực nào','Cửa cuốn, song sắt, lối khẩn cấp','Bình chữa cháy: loại, số lượng, vị trí','Báo cháy, đèn sự cố, chỉ dẫn (nếu có)']]].map(g=>`<div><h3>${g[0]}</h3><ul style="margin:0;padding-left:20px">${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ---- Bảng đánh dấu, nhớ trên máy ---- */
+let luu={};try{luu=JSON.parse(localStorage.getItem('cnpccc')||'{}')}catch(e){}
+const PA=['Số tầng, diện tích, số người, phương tiện khớp với khảo sát và khớp giữa các mục, với PC01.','Không ghi thiết bị, lực lượng cơ sở không có.','Hai tình huống cháy khác nhau về bản chất; có người ngủ lại thì có tình huống ban đêm.','Tình huống tai nạn xuất phát từ hoạt động thật của cơ sở.','Hướng thoát nạn không đi qua khu vực đang cháy.','Cách chữa cháy đúng với chất cháy, đã nói rõ việc cắt điện.','Nêu rõ khi nào dừng chữa cháy và rút ra.','Đã thay hết các chỗ “[CẦN BỔ SUNG]”.','Có sơ đồ mặt bằng và sơ đồ từng tình huống.','Người có tên trong phương án đã biết nhiệm vụ của mình.'];
+const PN=[['Điện',['Mỗi nhánh điện, thiết bị công suất lớn có aptomat riêng','Dây dẫn, ổ cắm không hở, không nóng, không cháy xém','Không cắm nhiều thiết bị công suất lớn vào một ổ','Tắt thiết bị không cần thiết khi đi ngủ, đóng cửa hàng']],['Bếp và gas',['Khóa van bình gas sau khi nấu','Dây gas không nứt; thử rò bằng nước xà phòng','Không để bếp đang đun mà không có người trông','Lau sạch dầu mỡ ở bếp và chụp hút']],['Thờ cúng, đốt vàng mã',['Hương, nến cách xa rèm, giấy, đồ dễ cháy','Tắt nến, kiểm tra tàn hương trước khi ra khỏi nhà','Đốt vàng mã ngoài trời, có thùng chứa, dập hết tàn']],['Xe máy, xe điện',['Không để xe chắn cầu thang, lối ra','Dùng đúng bộ sạc, không sạc qua đêm khi không có người trông','Không để xe cạnh bếp, bình gas, hàng dễ cháy']],['Hàng hóa',['Xếp gọn, không cao quá dễ đổ, chừa lối đi','Cách bóng đèn, thiết bị nóng ít nhất 0,5 m','Sơn, cồn, xăng, bật lửa để riêng, xa nguồn nhiệt']],['Lối thoát nạn',['Có lối thoát thứ hai qua ban công, sân thượng hoặc mái nhà bên','Song sắt có ô mở được, chìa khóa để chỗ cố định ai cũng biết','Cửa cuốn mở được bằng tay khi mất điện','Cả nhà đã cùng tập thoát nạn ít nhất một lần']],['Phương tiện',['Có bình chữa cháy còn hạn, đặt nơi dễ lấy','Mọi người biết cách dùng bình','Có thiết bị báo khói ở nơi ngủ, nơi để xe, kho','Nội quy, số 114 dán nơi dễ thấy (với cơ sở kinh doanh)']]];
+const li=(k,t)=>`<li><label><input type="checkbox" data-k="${k}" id="ck-${k}"${luu[k]?' checked':''}>${t}</label></li>`;
+$('cl-pa').innerHTML=PA.map((t,i)=>li('pa'+i,t)).join('');
+$('pn').innerHTML=PN.map((g,i)=>`<div class="it" id="pn-${i}"><h3>${g[0]}</h3><ul class="cl">${g[1].map((t,j)=>li('pn'+i+'-'+j,t)).join('')}</ul></div>`).join('');
+const dem=()=>{for(const k of['pa','pn']){const a=[...document.querySelectorAll(`[data-k^=${k}]`)],d=a.filter(x=>x.checked).length;$('cnt-'+k).textContent=d===a.length?`Đã đủ ${d} việc.`:`Đạt ${d} trên ${a.length} việc, còn ${a.length-d} việc phải làm.`}};
+const ghi=()=>{try{localStorage.setItem('cnpccc',JSON.stringify(luu))}catch(e){}};
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(k){luu[k]=e.target.checked;ghi();dem()}});
+$('xoa-pn').onclick=()=>{document.querySelectorAll('[data-k^=pn]').forEach(x=>{x.checked=false;delete luu[x.dataset.k]});ghi();dem()};dem();
+
+/* ---- Soạn phương án ---- */
+const P=ENGINE.PROFILE,DT={trungbay:50,kho:20,bep:10,o:50,letan:20,phonghat:80,phongnghi:120,xe:20,anuong:80,bepkd:20,gas:30,bomxang:100,vanphong:40,sanxuat:150,lophoc:300,khambenh:80,khac:80};
+/* tầng, làm việc, khách, ngủ lại */
+const M={taphoa:[2,2,6,4],dienmay:[2,2,6,4],nhaokd:[2,2,6,4],karaoke:[3,4,40,2],nhanghi:[3,3,20,2],anuong:[1,5,40,0],gas:[2,2,4,3],xangdau:[1,3,6,1],xuong:[1,8,2,1],kho:[1,3,2,1],truong:[2,20,300,1],truso:[2,20,20,1],yte:[2,8,20,2]};
+const HANG='hàng hóa đóng gói bằng giấy, nilon, thùng carton';
+const macDinh=l=>{const m=M[l];return{loai:l,ten:'',dc:'',tang:m[0],lam:m[1],khach:m[2],ngu:m[3],loi:1,pc:2,bot:2,co2:l==='karaoke'||l==='truso'||l==='yte'?1:0,xd:0,lc:l==='truong'||l==='truso'||l==='yte'?'cầu thang bộ và cửa chính tầng 1':'cửa chính mặt tiền tầng 1',lp:'',cd:'cạnh cửa ra vào tầng 1',nuoc:'',gt:'',tn:'',gia:m[3]>2,kv:P[l].areas.map(a=>({ten:a.ten,loai:a.loai,tang:Math.min(a.tang,m[0]),dt:DT[a.loai]||30,vd:a.vd||HANG}))}};
+/* Bổ sung khu vực để hai tình huống cháy không trùng nhau */
+P.nhaokd.areas.splice(1,0,{ten:'Kho hàng',loai:'kho',tang:1,dt:'',vd:HANG});P.nhaokd.th2='kho';P.kho.areas.unshift({ten:'Phòng làm việc, giao nhận hàng',loai:'vanphong',tang:1,dt:'',vd:'bàn ghế, máy tính, sổ sách, thùng carton'});
+const chuc=l=>l==='truong'?'Hiệu trưởng':l==='truso'?'Thủ trưởng cơ quan':l==='yte'?'Người đứng đầu cơ sở':'Chủ cơ sở';
+const khaoSat=c=>({coSo:{ten:c.ten,kyHieu:'',diaChi:c.dc,nganh:P[c.loai].nganh,namHD:'',loaiHinh:c.loai,sdt:''},chu:{hoTen:'',sdt:'',chucDanh:chuc(c.loai)},
+ct:{soTang:c.tang,dtXD:'',dtSan:'',ketCau:'tường gạch, khung bê tông cốt thép',mai:'betong',maiKhac:'',tranGia:false,cauThang:''},khuVuc:c.kv,
+nguyHiem:{gasSo:'',gasViTri:'',xangDau:'',son:'',hoaChat:'',ngoaiTroi:''},sinhHoat:{bep:'gas',bepViTri:'',thoCung:'',xeMay:'',xeDien:c.xd,sacViTri:+c.xd?'nơi để xe tầng 1':''},dien:{cauDaoTong:c.cd,thietBi:''},
+thoatNan:{soLoi:c.loi,loiChinh:c.lc,loiPhu:c.lp,cuaCuon:false,songSat:false},nguoi:{lamViec:c.lam,khachMax:c.khach,nguLai:c.ngu,treEm:!!c.gia,nguoiGia:!!c.gia},
+pt:[+c.bot&&{ten:'Bình bột chữa cháy ABC 4 kg',sl:c.bot,dvt:'Bình',viTri:'gần lối ra vào'},+c.co2&&{ten:'Bình khí CO2 3 kg',sl:c.co2,dvt:'Bình',viTri:'gần tủ điện'},{ten:'Nội quy, tiêu lệnh PCCC',sl:1,dvt:'Bộ',viTri:'gần lối ra vào'}].filter(Boolean),
+heThong:{},nuoc:c.nuoc,giaoThong:c.gt,xeCCTiepCan:true,lienKe:'',phanCong:Array.from({length:Math.max(1,Math.min(10,+c.pc||1))},(_,i)=>({hoTen:'',chucVu:i?'Người có mặt tại cơ sở':chuc(c.loai)})),donVi:{xa:'xã Bình Mỹ',dienLuc:'Điện lực Bình Lục'},hoSo:{ngay:''}});
+let C=macDinh('taphoa'),muc=0,S,R;
+const F=['loai','ten','dc','tang','lam','khach','ngu','loi','pc','bot','co2','xd','lc','lp','cd','nuoc','gt','tn','gia'];
+$('c-loai').innerHTML=Object.entries(P).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('');
+const TNV=[['Gắn với hoạt động đặc trưng: đồ đổ, đè ở kho; điện giật nơi nhiều thiết bị; kẹt máy ở xưởng; ngạt gas ở cửa hàng gas.','Phân tích nguy hiểm cho chính người cứu: hàng đổ tiếp, điện chưa cắt, máy chưa dừng.','Trình tự: báo động, gọi 114 và 115; khoanh vùng; cứu nạn; sơ cứu; hỗ trợ lực lượng chuyên nghiệp; lưu ý.'],['Viết đủ thời gian, vị trí, nguyên nhân, người bị nạn, nhận định.','Nghi chấn thương cột sống thì không di chuyển người bị nạn.']];
+const THG=[['Đủ mười yếu tố: thời gian, vị trí, nguyên nhân, diễn biến, đặc điểm đám cháy, khả năng lan, tình hình người, diện tích cháy ban đầu, mối nguy hiểm, nhận định.','Diễn biến phải có lý: nguyên nhân, vật bắt lửa, cháy phát triển, khói và nhiệt lan.','Nhiệm vụ chia năm nhóm: chỉ huy, thông tin liên lạc, cứu nạn, tài sản, chữa cháy.'],['Số người của từng nhóm không vượt quá số người có mặt thật.','Có câu nhận định lực lượng tại chỗ xử lý được đến đâu.','Có điều kiện dừng chữa cháy.']];
+const dd='……………………';
+const nhiem=(k,t,a,b)=>['# - '+t+(a?', gồm '+R[k+a]:'')+':',R[k+b]];
+const TH=n=>{const k='TH'+n+'_';return['## '+R[k+'Ten'],'# a) Giả định tình huống cháy',R[k+'GiaDinh'],'# b) Nhiệm vụ của lực lượng tại chỗ',...nhiem(k,'Nhiệm vụ của người chỉ huy chữa cháy tại cơ sở','','ChiHuy'),...nhiem(k,'Nhiệm vụ thông tin liên lạc','SL_TT','ThongTin'),...nhiem(k,'Nhiệm vụ cứu nạn và hướng dẫn thoát nạn','SL_CN','CuuNan'),...nhiem(k,'Nhiệm vụ di chuyển, bảo vệ tài sản','SL_TS','TaiSan'),...nhiem(k,'Nhiệm vụ chữa cháy','SL_CC','ChuaChay')]};
+const congNang=(t,g)=>R[g+'_QuyMo']==='Không có.'?['# '+t,'Không có.']:['# '+t,'- Quy mô, đặc điểm kiến trúc, xây dựng:',R[g+'_QuyMo'],'- Đặc điểm nguy hiểm cháy, nổ:',R[g+'_DacDiem'],'- Nguồn nhiệt có khả năng gây cháy:',R[g+'_NguonNhiet']];
+const MUC=[
+['I, II. Thông tin, lực lượng',['Ghi tên, địa chỉ, ngành nghề, giao thông, công trình liền kề và nguồn nước đúng như PC01.','Cơ sở nhỏ phân công 01 hoặc 02 người; nêu nhiệm vụ của từng người.','Phương tiện chỉ ghi thứ đang có, đúng số lượng, vị trí.'],['Số bình ở đây khớp sổ theo dõi phương tiện và mục chữa cháy.','Tối thiểu có bình chữa cháy xách tay và nội quy, tiêu lệnh; thiếu thì trang bị trước.'],()=>['## I. THÔNG TIN CHUNG VỀ CƠ SỞ',`1. Tên cơ sở: ${C.ten||dd}; ngành nghề: ${P[C.loai].nganh}; người đứng đầu: ${dd}.`,`2. Vị trí, giao thông, công trình liền kề: ${C.gt||'[CẦN BỔ SUNG: đường giao thông, công trình liền kề]'}. Địa chỉ: ${C.dc||'[CẦN BỔ SUNG: địa chỉ]'}.`,`3. Nguồn nước phục vụ chữa cháy: ${C.nuoc||'[CẦN BỔ SUNG: nguồn nước, khoảng cách]'}.`,'## II. LỰC LƯỢNG, PHƯƠNG TIỆN TẠI CHỖ',`1. Lực lượng: cơ sở không thành lập đội PCCC và CNCH cơ sở; phân công ${ENGINE.n2(S.phanCong.length)} người thực hiện nhiệm vụ. Số người thường xuyên có mặt: ban ngày khoảng ${ENGINE.n2(C.lam)} người; ban đêm ${ENGINE.n2(C.ngu)} người.`,'2. Phương tiện:',S.pt.map(x=>`- ${x.ten}: ${ENGINE.n2(x.sl)} ${x.dvt.toLowerCase()}, đặt ${x.viTri}.`).join('\n')]],
+['III. Tính chất nguy hiểm',['Viết riêng từng khu vực: chất cháy, cháy như thế nào, khói độc ra sao, lan sang đâu.','Nguồn nhiệt chỉ nêu thứ có thật hoặc có khả năng xảy ra.','Công năng không có thì ghi “Không có.”'],['Không gộp gian hàng, kho, chỗ ngủ thành một khu.','Mục này là căn cứ chọn tình huống ở mục V.'],()=>['## III. TÍNH CHẤT, ĐẶC ĐIỂM NGUY HIỂM VỀ CHÁY, NỔ, ĐỘC',...congNang('a) Đối với công năng sản xuất, kinh doanh','a'),...congNang('b) Đối với công năng để ở','b'),...[['c','c) Đối với công năng kho bãi'],['d','d) Đối với công năng gara, bãi để xe'],['dd','đ) Đối với công năng văn phòng, trường học'],['e','e) Đối với công năng dịch vụ'],['g','g) Đối với công năng khác']].flatMap(x=>['# '+x[1],R[x[0]+'_All']])]],
+['III.3, IV. Lưu ý, điện thoại',['Bốn điểm lưu ý: chất kỵ nước; nơi dễ sinh khói độc; người khó tiếp cận; nơi có thể hình thành hỗn hợp nổ.','Bổ sung số trực của Công an xã, UBND xã, điện lực.'],['Không khảo sát thấy thì ghi “Chưa ghi nhận qua khảo sát”.','Kèm sơ đồ mặt bằng tổng thể ở mục III.2.'],()=>['## III.3. Những vấn đề cần lưu ý','# a) Chất, hàng hóa kỵ nước',R.KyNuoc,'# b) Khu vực dễ sinh khói, khí độc',R.KhoiDoc,'# c) Khu vực có người khó tiếp cận',R.KhoTiepCan,'# d) Khu vực có nguy cơ hình thành môi trường nguy hiểm nổ',R.NguyCoNo,'## IV. SỐ ĐIỆN THOẠI CẦN BÁO','Cảnh sát PCCC và CNCH: 114. Cấp cứu y tế: 115. Công an: 113.','Công an xã Bình Mỹ: '+dd+'. UBND xã Bình Mỹ: '+dd+'. Điện lực Bình Lục: '+dd+'.']],
+['V. Tình huống cháy 1',...THG,()=>TH(1)],
+['V. Tình huống cháy 2',...THG,()=>TH(2)],
+['V. Tai nạn, sự cố',...TNV,()=>['## '+R.TN_Loai,'# a) Giả định tình huống',R.TN_GiaDinh,'# b) Tổ chức cứu nạn, cứu hộ',R.TN_XuLy]]];
+const dong=()=>MUC[muc][3]().join('\n').split('\n').filter(x=>x.trim());
+const ve=()=>{S=khaoSat(C);R=ENGINE.analyze(S,C.tn);C.tn=R.TN_Key;
+$('c-tn').innerHTML=R.TN_Options.map(o=>`<option value="${o.key}">${esc(o.ten.replace(/^Tình huống (tai nạn, sự cố|tai nạn|sự cố)( do)? ?/,'').replace(/^./,x=>x.toUpperCase()))}</option>`).join('');$('c-tn').value=C.tn;
+$('sec').innerHTML=MUC.map((m,i)=>`<button role="tab" id="m-${i}" aria-selected="${i===muc}" data-m="${i}">${m[0]}</button>`).join('');
+const m=MUC[muc];$('guide').innerHTML=`<h3>Cần viết gì</h3><ul>${m[1].map(x=>`<li>${x}</li>`).join('')}</ul><h3>Điểm phải đúng</h3><ul>${m[2].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const d=dong(),thieu=d.join(' ').match(/\[CẦN BỔ SUNG/g);
+$('guide').innerHTML+=thieu?`<p><b>Mục này còn ${thieu.length} chỗ cần bổ sung</b>, tô vàng trong bản soạn. Điền vào phiếu phía trên để hệ thống tự thay.</p>`:'';
+$('paper').innerHTML=d.map(x=>{const h=x.startsWith('#'),t=esc(x.replace(/^#+ /,'')).replace(/\[CẦN BỔ SUNG[^\]]*\]/g,'<mark>$&</mark>');return h?`<h4>${t}</h4>`:`<p>${t}</p>`}).join('')};
+const veForm=()=>{F.forEach(k=>{const e=$('c-'+k);if(k==='gia')e.checked=!!C.gia;else if(k!=='tn')e.value=C[k]});
+$('kvs').innerHTML=C.kv.map((a,i)=>`<div class="kv"><input id="kv-${i}-ten" value="${esc(a.ten)}" aria-label="Tên khu vực"><input id="kv-${i}-tang" type="number" min="1" value="${a.tang}" aria-label="Tầng" title="Tầng"><input id="kv-${i}-dt" type="number" min="1" value="${a.dt}" aria-label="Diện tích m²" title="Diện tích m²"><input id="kv-${i}-vd" value="${esc(a.vd)}" aria-label="Hàng hóa, vật dụng"></div>`).join('')+'<p class="small">Thứ tự ô: tên khu vực, tầng, diện tích (m²), hàng hóa và vật dụng.</p>'};
+const nhap=e=>{const id=e.target.id;if(id==='c-loai'){if(e.type!=='change'||e.target.value===C.loai)return;const g=C;C=macDinh(e.target.value);C.ten=g.ten;C.dc=g.dc;C.nuoc=g.nuoc;C.gt=g.gt;veForm();ve();return}
+const m=/^kv-(\d+)-(\w+)$/.exec(id);if(m)C.kv[m[1]][m[2]]=e.target.value;else if(id.startsWith('c-'))C[id.slice(2)]=e.target.type==='checkbox'?e.target.checked:e.target.value;else return;
+if(id==='c-tang'&&+C.tang>=1){C.kv.forEach((a,i)=>{if(+a.tang>+C.tang){a.tang=+C.tang;$(`kv-${i}-tang`).value=a.tang}})}
+$('msg').textContent='';ve()};
+$('soan').addEventListener('input',nhap);$('soan').addEventListener('change',e=>{if(e.target.id==='c-loai')nhap(e)});
+$('sec').onclick=e=>{const b=e.target.closest('[data-m]');if(b){muc=+b.dataset.m;ve();$('paper').scrollTop=0;$('m-'+muc).focus()}};
+$('chep').onclick=async()=>{const t=dong().map(x=>x.replace(/^#+ /,'')).join('\n');try{await navigator.clipboard.writeText(t);$('msg').textContent='Đã chép, dán vào Word là dùng được.'}catch(e){getSelection().selectAllChildren($('paper'));$('msg').textContent='Trình duyệt không cho chép tự động. Nội dung đã được bôi chọn, bấm Ctrl+C để chép.'}};
+const V={capTrenCoSo:'',diaDanh:'Bình Mỹ',ubnd:'UBND xã Bình Mỹ',cax:'Công an xã Bình Mỹ',dienLuc:'Điện lực Bình Lục',sdtCax:'',sdtUbnd:'',sdtDienLuc:'',canCu:''};
+$('tai').onclick=async()=>{const x=$('msg');x.textContent='Đang tạo tệp Word…';try{const f=DOCS.buildAll(S,R,V,['pc06'])[0],b=new Blob([f.data],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),n='PC06_Phuong_an_chua_chay.docx';
+if(window.claude?.use){const d=await window.claude.use('downloads');if(!d){x.textContent='Bản xem này không cho tải tệp. Hãy dùng nút chép từng mục.';return}await d.save({filename:n,data:b})}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()}
+x.textContent='Đã tạo '+n+'. Kiểm tra, bổ sung các chỗ còn thiếu trước khi ký.'}catch(e){x.textContent=e?.code==='declined'?'Bạn đã hủy tải tệp.':'Chưa tải được tệp. Hãy thử lại hoặc dùng nút chép từng mục.'}};
+rows('matran',Object.keys(P).map(l=>{const r=ENGINE.analyze(khaoSat(macDinh(l))),g=n=>esc(r[`TH${n}_Ten`].replace(/^.*?: /,''));return[esc(P[l].label),g(1),g(2),esc(r.TN_Options[0].ten.replace(/^Tình huống /,'').replace(/^./,x=>x.toUpperCase()))]}));
+
+/* ---- Tìm kiếm và chuyển trang ---- */
+const bo=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const IDX=[];document.querySelectorAll('.it').forEach(b=>{const v=b.closest('.view').id.slice(2),h=b.querySelector('h1,h2,h3')?.textContent||'Văn bản áp dụng',r=b.querySelectorAll('tbody tr,li');(r.length?[...r]:[b]).forEach(e=>IDX.push({v,h,e,t:e.textContent.replace(/\s+/g,' ').trim()}));if(r.length)IDX.push({v,h,e:b,t:h})});
+MUC.forEach((m,i)=>IDX.push({v:'phuong-an',h:'Phương án PC06: '+m[0],e:$('paper'),m:i,t:[...m[1],...m[2]].join(' ')}));
+$('tim').oninput=e=>{const q=bo(e.target.value.trim()).split(/\s+/).filter(Boolean);if(!q.length){$('kq').innerHTML='';return}
+const a=IDX.map((x,i)=>({x,i})).filter(o=>{const t=bo(o.x.h+' '+o.x.t);return q.every(w=>t.includes(w))}).slice(0,6);
+$('kq').innerHTML=a.length?a.map(o=>`<a href="#${o.x.v}" data-i="${o.i}">${esc(o.x.t.slice(0,100))}${o.x.t.length>100?'…':''}<small>${esc(o.x.h)}</small></a>`).join(''):'<p>Không thấy nội dung phù hợp. Thử từ ngắn hơn.</p>'};
+let dich=null;$('kq').onclick=e=>{const a=e.target.closest('a');if(a)dich=IDX[a.dataset.i]};
+const VS=['tong-quan','phuong-an','khi-co-chay','phong-ngua','ho-so','phap-ly'];
+const mo=()=>{const h=VS.includes(location.hash.slice(1))?location.hash.slice(1):VS[0];VS.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+h){a.setAttribute('aria-current','page');const n=$('nav');n.scrollLeft=a.offsetLeft-n.offsetLeft-20}else a.removeAttribute('aria-current')});
+if(dich){if(dich.m!=null){muc=dich.m;ve()}dich.e.scrollIntoView({block:'center'});dich=null}else scrollTo(0,0)};
+addEventListener('hashchange',mo);
+
+const chay=d=>{if(d?.C?.kv&&P[d.C.loai]){C=d.C;muc=d.muc||0}veForm();ve();mo()};
+window.claude?.hot?.snapshot(()=>({C,muc}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(chay);else chay(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
